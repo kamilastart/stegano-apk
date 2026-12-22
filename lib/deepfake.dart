@@ -4,7 +4,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:image/image.dart' as img;
 import 'package:tflite_flutter/tflite_flutter.dart';
-import 'package:video_thumbnail/video_thumbnail.dart';
+import 'package:ym_video_thumbnail/ym_video_thumbnail.dart';
 
 class PageDeepfake extends StatefulWidget {
   const PageDeepfake({super.key});
