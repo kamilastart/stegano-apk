@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:tflite_flutter/tflite_flutter.dart';
+import 'deepfake.dart';
 
 void main() => runApp(const MyApp());
 
@@ -149,6 +150,15 @@ class _AccueilState extends State<Accueil> {
               onPressed: occupe ? null : analyser,
               icon: const Icon(Icons.video_file),
               label: const Text('Choisir une vidéo (.y4m)'),
+            ),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              onPressed: occupe
+                  ? null
+                  : () => Navigator.push(context,
+                      MaterialPageRoute(builder: (_) => const PageDeepfake())),
+              icon: const Icon(Icons.face_retouching_natural),
+              label: const Text('Détecter un DeepFake (photo ou vidéo)'),
             ),
             const SizedBox(height: 16),
             if (nom != null) Text('Fichier : $nom'),
