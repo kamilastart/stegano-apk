@@ -22,7 +22,7 @@ jobs:
           rm -rf app/lib && cp -r lib app/lib
           mkdir -p app/assets && cp *.tflite app/assets/
           cd app
-          flutter pub add tflite_flutter file_picker
+          flutter pub add tflite_flutter file_picker:^8.3.0
           sed -i 's/^  uses-material-design: true/  uses-material-design: true\n  assets:\n    - assets\//' pubspec.yaml
           printf "\nkotlin.jvm.target.validation.mode=warning\n" >> android/gradle.properties
       - name: Construire l'APK
