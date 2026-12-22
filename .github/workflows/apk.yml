@@ -1,0 +1,33 @@
+name: Construire l'APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Preparer le projet Android
+        run: |
+          flutter create --platforms=android --project-name stegano_detect app
+          rm -rf app/lib && cp -r lib app/lib
+          mkdir -p app/assets && cp *.tflite app/assets/
+          cd app
+          flutter pub add tflite_flutter file_picker
+          sed -i 's/^  uses-material-design: true/  uses-material-design: true\n  assets:\n    - assets\//' pubspec.yaml
+          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 26/; s/minSdkVersion flutter.minSdkVersion/minSdkVersion 26/' android/app/build.gradle*
+      - name: Construire l'APK
+        run: cd app && flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk-steganalyse
+          path: app/build/app/outputs/flutter-apk/app-release.apk
